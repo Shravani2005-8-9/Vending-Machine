@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ef">
+  <meta name="description" content="Build your snack order with FreshDrop.">
+  <title>FreshDrop — Snack break, sorted</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="FreshDrop home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>freshdrop<span class="brand-period">.</span></span>
+      </a>
+      <p class="header-note"><span class="status-dot" aria-hidden="true"></span> Your snack stop, anytime</p>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">GOOD THINGS, ON THE GO</p>
+          <h1 id="page-title">Snack break,<br><span>sorted.</span></h1>
+          <p class="hero-description">Pick a favorite, make it yours, and you’re all set.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-sparkle sparkle-one">✳</span>
+          <span class="hero-snack snack-chip">🥨</span>
+          <span class="hero-snack snack-drink">🥤</span>
+          <span class="hero-sparkle sparkle-two">✦</span>
+          <span class="hero-sticker">FRESH<br>FINDS</span>
+        </div>
+      </section>
+
+      <section class="shop-layout" aria-label="Order snacks">
+        <section class="panel build-panel" aria-labelledby="build-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">MAKE IT A GOOD ONE</p>
+              <h2 id="build-title">Build your order</h2>
+            </div>
+            <span class="step-badge" aria-hidden="true">01</span>
+          </div>
+
+          <form id="order-form">
+            <div class="field">
+              <label for="product">Pick your snack</label>
+              <select id="product" name="product" required>
+                <option value="" selected disabled>Choose a product</option>
+              </select>
+            </div>
+
+            <div class="product-preview" id="product-preview" aria-live="polite">
+              <span class="preview-icon" id="preview-icon" aria-hidden="true">✨</span>
+              <div>
+                <span class="preview-name" id="preview-name">A little something good</span>
+                <span class="price-hint" id="price-hint">Choose a snack to see its price</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="flavor">Flavor</label>
+                <select id="flavor" name="flavor" required disabled>
+                  <option value="" selected disabled>Choose a flavor</option>
+                </select>
+              </div>
+              <div class="field quantity-field">
+                <label for="quantity">Quantity</label>
+                <input id="quantity" name="quantity" type="number" min="1" max="50" value="1" required>
+              </div>
+            </div>
+
+            <button class="button button-primary add-button" type="submit">
+              <span>Add to order</span><span aria-hidden="true">↗</span>
+            </button>
+          </form>
+
+          <p class="micro-copy"><span aria-hidden="true">✦</span> A little treat goes a long way.</p>
+        </section>
+
+        <section class="panel order-panel" aria-labelledby="order-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">LOOKING GOOD SO FAR</p>
+              <h2 id="order-title">Your order <span class="item-count" id="item-count">0</span></h2>
+            </div>
+            <span class="step-badge step-badge-green" aria-hidden="true">02</span>
+          </div>
+
+          <div class="cart-container">
+            <div class="empty-state" id="empty-state">
+              <span class="empty-illustration" aria-hidden="true">🛍️</span>
+              <p>Your order is waiting<br>for a favorite.</p>
+              <span>Pick something tasty to get started.</span>
+            </div>
+            <ul class="cart-list" id="cart-list" aria-label="Items in your order" hidden></ul>
+          </div>
+
+          <button class="button button-remove" id="remove-button" type="button" disabled>
+            Remove selected item
+          </button>
+
+          <div class="total-box">
+            <span>Order total</span>
+            <strong id="total">$0</strong>
+          </div>
+
+          <form class="checkout-form" id="checkout-form" novalidate>
+            <div class="field">
+              <label for="payment">Payment <span>(whole dollars)</span></label>
+              <div class="payment-input">
+                <span aria-hidden="true">$</span>
+                <input id="payment" name="payment" type="number" min="0" step="1" placeholder="Amount received" inputmode="numeric">
+              </div>
+            </div>
+            <button class="button button-primary checkout-button" type="submit">
+              <span>Pay &amp; checkout</span><span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </section>
+      </section>
+
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="site-footer">
+      <span>Fresh snacks. Simple checkout.</span>
+      <span>Made for your next little break <span aria-hidden="true">♥</span></span>
+    </footer>
+  </div>
+
+  <dialog class="receipt-dialog" id="receipt-dialog" aria-labelledby="receipt-title">
+    <div class="receipt-top">
+      <span class="receipt-check" aria-hidden="true">✓</span>
+      <p class="eyebrow">THAT HIT THE SPOT</p>
+      <h2 id="receipt-title">You’re all set!</h2>
+      <p class="receipt-subtitle">Here’s the sweet details.</p>
+    </div>
+    <ul class="receipt-items" id="receipt-items"></ul>
+    <div class="receipt-totals" id="receipt-totals"></div>
+    <button class="button button-primary receipt-close" id="receipt-close" type="button">Back to FreshDrop</button>
+  </dialog>
+</body>
+</html>
